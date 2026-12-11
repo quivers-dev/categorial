@@ -1,0 +1,8 @@
+[package]
+name = "categorial"
+version = "0.1.0"
+quivers = ">=0.87"
+modules = ["categorial", "categorial.unification", "categorial.notation"]
+
+[dependencies]
+grammar = "0.1.0"
