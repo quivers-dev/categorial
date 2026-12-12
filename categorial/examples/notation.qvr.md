@@ -4,6 +4,8 @@ Once a transitive verb combines with its object, the resulting verb phrase still
 requires a subject. Writing the result first, we thus obtain `(S \ NP) / NP` for
 the verb and `S \ NP` for the verb phrase. The tests also establish how to group
 a slash with a product or a conjunction and which slash bears a given mode.
+The [notation module](../notation.qvr.md) also defines the
+[argument-first convention](lambek.qvr.md).
 
 ```qvr
 import categorial.notation as N

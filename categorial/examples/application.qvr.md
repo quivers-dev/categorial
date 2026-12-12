@@ -2,7 +2,8 @@
 
 In *Kim sleeps*, the expression to the left of *sleeps* already has the category
 the verb requires of its subject. In *the dog sleeps*, we need to derive an
-expression of that category from *the* and *dog*.
+expression of that category from *the* and *dog*. We use the two [application
+signatures](../../categorial.qvr.md#selecting-the-directions-of-application) to compare these cases.
 
 ```qvr
 import categorial as C

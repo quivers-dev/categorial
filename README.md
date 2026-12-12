@@ -1,41 +1,56 @@
 # Categorial grammars
 
-A categorial grammar that generates *Kim sleeps* might fail to generate *the dog
-sleeps* even if it assigns `NP / N` to *the* and `N` to *dog*. In the [first
-example](categorial/examples/application.qvr.md), we ask which rules we need to
-add to such a grammar to derive both sentences while holding the lexicon fixed.
+`categorial` defines the categories and deduction signatures shared by
+categorial grammars in QVR. A grammar can use the same category constructors
+with different rules for application and composition, and it can choose a
+semiring independently of its lexicon.
 
-## What can a grammar import?
+## Add to a QVR project
 
-The [main module](categorial.qvr.md) defines both operations on categories and
-deduction signatures. We can thus ask whether two categories unify independently
-of which rules we allow in a deduction. In specifying the deduction, we can
-inherit application in either or both directions, add rules of our own, and
-choose a semiring in which to interpret the derivations.
-
-For instance, to specify that *sleeps* takes its subject on the left, we write
-[`S \ NP`](categorial/examples/notation.qvr.md) or
-[`NP \ S`](categorial/examples/lambek.qvr.md), depending on which
-[notation](categorial/notation.qvr.md) we open. In a rule or a named lexicon,
-we write `Bwd(S, NP)` in either case.
-
-In a grammar that distinguishes singular and plural nouns, we might further
-require that a noun and the expression formed by modifying it agree in number.
-The [modifier example](categorial/examples/conformance.qvr.md) illustrates how
-we can impose this requirement by [unification](categorial/unification.qvr.md)
-while allowing the two expressions to differ in other respects.
-
-## Checking the examples
-
-The only dependency outside the Quivers standard library is `grammar`. To
-resolve it on atproto and run the examples, install Quivers with the `layers`
-extra using Python 3.14 or later. Run the following commands in the package
-directory.
+Install Quivers with the `layers` extra using Python 3.14 or later. Run
+`qvr add` from the directory containing your project's `qvr.toml`.
 
 ```sh
 python -m pip install 'quivers[layers]>=0.87'
+qvr add categorial
+```
+
+Quivers resolves `categorial` through its default atproto index. See the
+[package guide](https://quivers.dev/reference/qvr/packages/) for version
+constraints and lockfiles.
+
+## Writing a grammar
+
+Start with the [application example](categorial/examples/application.qvr.md).
+Both deductions use the same lexicon. Backward application suffices to derive
+*Kim sleeps*, and forward application lets the second deduction also combine
+*the* and *dog* before applying the verb.
+
+Import [`categorial`](categorial.qvr.md) for category constructors and rule
+signatures. In [`categorial.notation`](categorial/notation.qvr.md), the CCG
+notation writes `S \ NP` and the Lambek notation writes `NP \ S` for a verb
+phrase that takes a subject on its left. Both produce `Bwd(S, NP)`.
+
+Use [`categorial.unification`](categorial/unification.qvr.md) to share feature
+values between a functor's argument and result. In the
+[modifier example](categorial/examples/conformance.qvr.md), a modified noun
+inherits the number of the noun it combines with. For extensions to the rule
+signatures, see [`ccg`](https://github.com/quivers-dev/ccg) and
+[`tlg`](https://github.com/quivers-dev/tlg).
+
+## Run the examples and tests
+
+From this repository's root, run the following commands. Quivers reads the
+`.qvr.md` files directly. The examples include the lexical entries they use.
+
+```sh
 qvr lock
 qvr fetch
 qvr build --offline
+qvr test categorial/examples/application.qvr.md
 qvr test .
 ```
+
+## License
+
+[MIT](LICENSE)

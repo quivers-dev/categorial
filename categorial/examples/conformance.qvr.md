@@ -5,8 +5,9 @@ respects while agreeing with it in number. We assign the noun and the phrase
 distinct nodes (1 and 2, respectively), both of whose `agr` arcs lead to node 3.
 Any constraint on the number of the noun thus holds of the phrase as well.
 
-In the nested representation, we can further specify that the modifier is an
-adjective while requiring that both its argument and its result be nominal.
+In the nested [representation of a functor](../unification.qvr.md), we can
+further specify that the modifier is an adjective while requiring that its
+argument and result be nominal.
 
 ```qvr
 import std.data as D

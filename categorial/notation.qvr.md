@@ -38,8 +38,8 @@ export syntax Formula
 
 ## Atoms and connectives
 
-Since the names of atomic categories and modes are strings, we can introduce a
-new atom or mode in a lexicon without revising the notation. Products bind more
+The notation reads atomic categories and modes from strings. A lexicon can
+thus introduce an atom or mode without changing the notation. Products bind more
 tightly than either additive connective. A mode restricts the occurrence of the
 connective on which we write it.
 
