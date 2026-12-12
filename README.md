@@ -38,6 +38,8 @@ inherits the number of the noun it combines with. For extensions to the rule
 signatures, see [`ccg`](https://github.com/quivers-dev/ccg) and
 [`tlg`](https://github.com/quivers-dev/tlg).
 
+Use [the unification diagnostic](categorial.qvr.md#explaining-a-mismatch) to find the path to a feature or connective mismatch.
+
 ## Run the examples and tests
 
 From this repository's root, run the following commands. Quivers reads the

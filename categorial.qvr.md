@@ -207,15 +207,65 @@ define nominal(c : Category) : D.Option[String * F.Bundle] !{} =
 #!     expect not matches(Diamond(Plain, One), Boxed(Plain, One))
 #!     expect unify(Boxed(Plain, Tensor(Plain, One, Atom("N"))), Boxed(Plain, Times(One, Atom("N")))) == D.Some(Boxed(Plain, Times(One, Atom("N"))))
 export define unify(left : Category, right : Category) : D.Option[Category] !{} =
+    let result <- explain_unification(left, right)
+    D.result_to_option[Mismatch, Category](result)
+```
+
+## Explaining a mismatch
+
+`explain_unification` returns the unified category or the first incompatible
+pair of components. Its path goes from the root to the mismatched component.
+A slash has its result under `FirstChild` and its argument under
+`SecondChild`. For a product or additive connective, these indices follow
+the order of its operands. The body of a unary modal operator is under
+`UnaryChild`.
+
+At a binary connective, we check the operator before its operands and visit the
+first operand before the second. This order determines which mismatch we report
+when a pair of categories differs in several places. See the
+[failed argument examples](categorial/examples/diagnostics.qvr.md).
+
+```qvr
+export family Component : Type deriving (Eq, Show)
+    constructor FirstChild : Component
+    constructor SecondChild : Component
+    constructor UnaryChild : Component
+
+export family Incompatibility : Type deriving (Eq, Show)
+    constructor ConnectiveMismatch : Category * Category -> Incompatibility
+    constructor DirectionMismatch : Direction * Direction -> Incompatibility
+    constructor ModeMismatch : Mode * Mode -> Incompatibility
+    constructor AtomMismatch : String * String -> Incompatibility
+    constructor FeatureConflict : F.Bundle * F.Bundle -> Incompatibility
+
+export family Mismatch : Type deriving (Eq, Show)
+    constructor At : D.List[Component] * Incompatibility -> Mismatch
+
+define rejected(backward : D.List[Component], reason : Incompatibility) : D.Result[Mismatch, Category] !{} =
+    let path <- D.reverse[Component](backward)
+    return D.Err(At(path, reason))
+
+define different_binary(op : Binary, other : Binary, left : Category, right : Category) : Incompatibility !{} =
+    case (op, other)
+        (Divide(d, m), Divide(e, n)) =>
+            let same <- Direction.eq(d, e)
+            if same then
+                return ModeMismatch(m, n)
+            else
+                return DirectionMismatch(d, e)
+        (Multiply(m), Multiply(n)) =>
+            return ModeMismatch(m, n)
+        _ =>
+            return ConnectiveMismatch(left, right)
+
+define unify_at(left : Category, right : Category, backward : D.List[Component]) : D.Result[Mismatch, Category] !{} =
     case (left, right)
         (One, One) =>
-            return D.Some(One)
+            return D.Ok(One)
         (Diamond(m, x), Diamond(n, y)) =>
-            let c <- unary(m, n, x, y, true)
-            return c
+            unify_unary(m, n, x, y, true, backward)
         (Boxed(m, x), Boxed(n, y)) =>
-            let c <- unary(m, n, x, y, false)
-            return c
+            unify_unary(m, n, x, y, false, backward)
         _ =>
             let lhs <- binary(left)
             let rhs <- binary(right)
@@ -223,16 +273,21 @@ export define unify(left : Category, right : Category) : D.Option[Category] !{} 
                 (D.Some((op, a, b)), D.Some((other, c, d))) =>
                     let same <- Binary.eq(op, other)
                     if same then
-                        let ac <- unify(a, c)
-                        let bd <- unify(b, d)
-                        case (ac, bd)
-                            (D.Some(x), D.Some(y)) =>
-                                let combined <- rebuild(op, x, y)
-                                return D.Some(combined)
-                            _ =>
-                                return D.None
+                        let ac <- unify_at(a, c, D.Cons(FirstChild, backward))
+                        case ac
+                            D.Err(mismatch) =>
+                                return D.Err(mismatch)
+                            D.Ok(x) =>
+                                let bd <- unify_at(b, d, D.Cons(SecondChild, backward))
+                                case bd
+                                    D.Err(mismatch) =>
+                                        return D.Err(mismatch)
+                                    D.Ok(y) =>
+                                        let combined <- rebuild(op, x, y)
+                                        return D.Ok(combined)
                     else
-                        return D.None
+                        let cause <- different_binary(op, other, left, right)
+                        rejected(backward, cause)
                 _ =>
                     let a <- nominal(left)
                     let b <- nominal(right)
@@ -242,30 +297,33 @@ export define unify(left : Category, right : Category) : D.Option[Category] !{} 
                                 let fields <- F.unify(f, g)
                                 case fields
                                     D.Some(F.Empty) =>
-                                        return D.Some(Atom(x))
+                                        return D.Ok(Atom(x))
                                     D.Some(h) =>
-                                        return D.Some(Featured(x, h))
+                                        return D.Ok(Featured(x, h))
                                     D.None =>
-                                        return D.None
+                                        rejected(backward, FeatureConflict(f, g))
                             else
-                                return D.None
+                                rejected(backward, AtomMismatch(x, y))
                         _ =>
-                            return D.None
-where
-    define unary(m : Mode, n : Mode, x : Category, y : Category, diamond : Bool) : D.Option[Category] !{} =
-        let same <- Mode.eq(m, n)
-        if same then
-            let inner <- unify(x, y)
-            case inner
-                D.Some(c) =>
-                    if diamond then
-                        return D.Some(Diamond(m, c))
-                    else
-                        return D.Some(Boxed(m, c))
-                D.None =>
-                    return D.None
-        else
-            return D.None
+                            rejected(backward, ConnectiveMismatch(left, right))
+
+define unify_unary(m : Mode, n : Mode, x : Category, y : Category, diamond : Bool, backward : D.List[Component]) : D.Result[Mismatch, Category] !{} =
+    let same <- Mode.eq(m, n)
+    if same then
+        let inner <- unify_at(x, y, D.Cons(UnaryChild, backward))
+        case inner
+            D.Ok(c) =>
+                if diamond then
+                    return D.Ok(Diamond(m, c))
+                else
+                    return D.Ok(Boxed(m, c))
+            D.Err(mismatch) =>
+                return D.Err(mismatch)
+    else
+        rejected(backward, ModeMismatch(m, n))
+
+export define explain_unification(left : Category, right : Category) : D.Result[Mismatch, Category] !{} =
+    unify_at(left, right, D.Nil)
 ```
 
 ## Testing compatibility
