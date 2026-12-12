@@ -1,4 +1,17 @@
-# What do two categorial grammars share?
+# Categorial grammars
+
+The `categorial` package defines categories, connectives, and rule signatures
+that can be shared by categorial grammars. A grammar can extend the application
+or composition signatures below and add its own atomic categories and lexical
+entries. The [application example](categorial/examples/application.qvr.md)
+changes the rule inventory while holding the lexicon fixed.
+
+[`categorial.notation`](categorial/notation.qvr.md) provides two conventions for
+writing slash categories. [`categorial.unification`](categorial/unification.qvr.md)
+uses feature structures to relate the argument and result of a category,
+allowing a modifier, for instance, to agree in number with the noun it modifies.
+
+## What do two categorial grammars share?
 
 Consider two grammars that assign *likes* the same category. Both might allow us
 to combine *likes* with *Sandy* to form a verb phrase, but only one might allow
