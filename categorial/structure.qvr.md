@@ -278,6 +278,11 @@ export define balanced(antecedents : D.List[C.Category], succedent : C.Category)
     let same <- D.FiniteMap.eq[String, Int](D.eq_string, D.eq_int, supplied, required)
     return same
 
+```
+
+## The limits of the invariant
+
+```qvr
 #! Check that a category contains neither additive connective.
 #! example "a conjunction of categories is additive":
 #!     expect multiplicative(C.Over(C.Times(C.Atom("A"), C.One), C.Diamond(C.Plain, C.Atom("B"))))
