@@ -1,10 +1,26 @@
 # Explaining why two categories fail to unify
 
+When a functor does not combine with the expression next to it, the cause may
+lie anywhere in their categories: in a feature of an atom, in the direction or
+mode of a slash, or in the choice of connective. The
+[unifier](../../categorial.qvr.md#explaining-a-mismatch) reports the first
+position at which two categories are incompatible along with the reason. We
+check here that each kind of incompatibility is reported at the position where
+it arises.
+
+## A conflict below a unary operator
+
 Suppose two functors take the same argument and return noun phrases with
-different number requirements. If these noun phrases occur inside a modal
-operator, the failure lies in the result of the boxed category. The
-[unifier](../../categorial.qvr.md#explaining-a-mismatch) returns that path
-along with both incompatible feature bundles.
+different number requirements, as in (1).
+
+$$
+\Box\,(NP[\mathrm{number} : \mathit{sg}] / N) \qquad \Box\,(NP[\mathrm{number} : \mathit{pl}] / N) \tag{1}
+$$
+
+The two categories have the same connectives throughout, and so the failure
+lies in the result of the slash below the unary operator. The unifier returns
+that path, which passes through `UnaryChild` and then `FirstChild`, along with
+both incompatible feature bundles.
 
 ```qvr
 import categorial as C
@@ -27,9 +43,19 @@ test "feature conflict is located under the box and in the result" =
     expect nested_agreement_failure()
 ```
 
-Direction and mode failures are visible at the connective itself. Two distinct
-atomic categories can also fail to unify inside a pair of otherwise compatible
-functors.
+## Connectives, directions, modes, and atoms
+
+Direction and mode failures are visible at the connective itself, and so they
+are reported with the empty path. Two distinct atomic categories can also fail
+to unify inside a pair of otherwise compatible functors. We compare $S / N$
+with four categories: (i) $S \backslash N$, which differs in direction; (ii)
+$S /_{m} N$, which differs in mode; and (iii) $S / NP$, which differs in the
+name of its argument, under `SecondChild`. Finally, (iv) $S \wedge N$ and
+$S \vee N$ share their operands but not their connective.
+
+The last test confirms that the diagnostic leaves [ordinary
+unification](../../categorial.qvr.md#unification) as it was: a plain slash
+written with a mode still unifies with one written without.
 
 ```qvr
 define category_failures() : Bool !{} =
@@ -56,3 +82,8 @@ test "connectives, directions, modes, and atomic arguments have distinct diagnos
 test "ordinary unification still elaborates a plain category" =
     expect C.unify(C.Forward(C.Plain, C.Atom("S"), C.Atom("N")), C.Over(C.Atom("S"), C.Atom("N"))) == D.Some(C.Over(C.Atom("S"), C.Atom("N")))
 ```
+
+Each diagnostic names a single position, the first in a preorder traversal.
+For agreement that must hold between the argument and the result of one
+functor, which no pair of positions in a category can express, see the
+[agreement example](conformance.qvr.md).

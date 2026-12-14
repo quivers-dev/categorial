@@ -1,13 +1,31 @@
 # A modifier that agrees with its argument
 
 The phrase formed by modifying a noun may differ from that noun in any number of
-respects while agreeing with it in number. We assign the noun and the phrase
-distinct nodes (1 and 2, respectively), both of whose `agr` arcs lead to node 3.
-Any constraint on the number of the noun thus holds of the phrase as well.
+respects while agreeing with it in number. In *small dogs*, for instance, the
+phrase is plural because the noun is. We test whether [application over feature
+structures](../unification.qvr.md) derives this agreement, following the
+representation of functors in [Uszkoreit (1986)](https://doi.org/10.3115/991365.991422).
 
-In the nested [representation of a functor](../unification.qvr.md), we can
-further specify that the modifier is an adjective while requiring that its
-argument and result be nominal.
+## A functor with a shared value
+
+We assign the noun and the phrase distinct nodes (1 and 2, respectively), both
+of whose `agr` arcs lead to node 3. The modifier is thus the structure in (1),
+where the tag marks the value that the argument and the result share.
+
+$$
+\begin{bmatrix}
+\mathrm{dir} & \delta \\
+\mathrm{arg} & \begin{bmatrix} \mathit{noun} \\ \mathrm{agr} \quad \boxed{1} \end{bmatrix} \\
+\mathrm{val} & \begin{bmatrix} \mathit{noun} \\ \mathrm{agr} \quad \boxed{1} \end{bmatrix}
+\end{bmatrix}
+\tag{1}
+$$
+
+Any constraint on the number of the noun thus holds of the phrase as well. In
+the nested [representation of a
+functor](../unification.qvr.md#two-layouts-for-a-functor), we can further
+specify that the modifier is an adjective while requiring that its argument and
+result be nominal.
 
 ```qvr
 import std.data as D
@@ -70,3 +88,12 @@ test "argument information reaches a distinct result through a shared feature" =
     expect U.apply(S.Flat, U.Direct, C.Right, modifier(U.Direct, "right", S.Symbol("sg")), noun("pl")) == D.None
     expect U.apply(S.Flat, U.Direct, C.Right, modifier(U.Nested, "right", S.AnySort), noun("sg")) == D.None
 ```
+
+The three failures correspond to the three steps of application: the check on
+`dir`, the unification at `arg`, and the requirement that the path to `arg` be
+defined in the layout we assume. For mismatches between categories that carry
+no shared structure, see the [diagnostic examples](diagnostics.qvr.md).
+
+## References
+
+- Uszkoreit, H. (1986). Categorial unification grammars. *Coling 1986 Volume 1: The 11th International Conference on Computational Linguistics*, 187–194. [doi:10.3115/991365.991422](https://doi.org/10.3115/991365.991422)

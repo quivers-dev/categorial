@@ -2,8 +2,18 @@
 
 In *Kim sleeps*, the expression to the left of *sleeps* already has the category
 the verb requires of its subject. In *the dog sleeps*, we need to derive an
-expression of that category from *the* and *dog*. We use the two [application
-signatures](../../categorial.qvr.md#selecting-the-directions-of-application) to compare these cases.
+expression of that category from *the* and *dog*, and the determiner seeks its
+noun on the right. We use the two [application
+signatures](../../categorial.qvr.md#selecting-the-directions-of-application) to
+compare these cases, asking of each sentence how many derivations a grammar
+assigns it when it admits one direction of application or both.
+
+## A lexicon of four words
+
+The lexicon declares two atomic categories beyond `S` and assigns the verb the
+category $S \backslash NP$ and the determiner the category $NP / N$. Each entry
+pairs a word with its category and a [lexical
+atom](https://quivers.dev/reference/qvr/lexical-entries/).
 
 ```qvr
 import categorial as C
@@ -28,7 +38,19 @@ lexicon Words for Nominal
 
 We compare two deductions that assign the same category to each word. `Subjects`
 admits only backward application, while `BothWays` also admits forward
-application. Since we interpret both deductions in the counting semiring, the
+application. With both rules, *the dog sleeps* has the derivation in (1), whose
+first step is an instance of forward application.
+
+$$
+\frac{\dfrac{\textit{the} : NP / N \qquad \textit{dog} : N}{\textit{the dog} : NP} \qquad \textit{sleeps} : S \backslash NP}{\textit{the dog sleeps} : S} \tag{1}
+$$
+
+We interpret both deductions in the [counting
+semiring](https://quivers.dev/reference/stdlib/semiring.qvr/) $(\mathbb{N}, +,
+\times, 0, 1)$. The weight of a derivation in a
+[semiring](https://ncatlab.org/nlab/show/semiring) is the product of the weights of
+its steps, and the weight of the goal is the sum over its derivations
+([Goodman, 1999](https://aclanthology.org/J99-4004/)). Since every step here has weight $1$, the
 weight of the goal tells us how many ways each deduction derives the sentence.
 
 ```qvr
@@ -66,3 +88,12 @@ test "only the determiner needs forward application" [numbers=float64] =
     expect both(sentence=["the", "dog", "sleeps"]) == 1 within 1e-9
     expect both(sentence=["sleeps", "Kim"]) == 0 within 1e-9
 ```
+
+The difference between the two deductions lies entirely in the signatures they
+extend. The [structure examples](structure.qvr.md) return to this lexicon to
+ask which of these outcomes could have been predicted from the categories
+alone.
+
+## References
+
+- Goodman, J. (1999). Semiring parsing. *Computational Linguistics*, 25(4), 573–605. [aclanthology.org/J99-4004](https://aclanthology.org/J99-4004/)
