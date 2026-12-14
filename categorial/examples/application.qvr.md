@@ -1,4 +1,4 @@
-# Which directions of application does a grammar need?
+# Directions of application
 
 In *Kim sleeps*, the expression to the left of *sleeps* already has the category
 the verb requires of its subject. In *the dog sleeps*, we need to derive an
@@ -89,8 +89,7 @@ test "only the determiner needs forward application" [numbers=float64] =
     expect both(sentence=["sleeps", "Kim"]) == 0 within 1e-9
 ```
 
-The difference between the two deductions lies entirely in the signatures they
-extend. The [structure examples](structure.qvr.md) return to this lexicon to
+The two deductions differ only in the signatures they extend. The [structure examples](structure.qvr.md) return to this lexicon to
 ask which of these outcomes could have been predicted from the categories
 alone.
 

@@ -20,9 +20,9 @@ of either direction and any mode.
 
 ## Shapes
 
-The measures below are insensitive to the direction and mode of a connective,
-and they treat the two constructors for a plain connective alike. We thus
-define them over six shapes: an atomic category with or without features, the
+Order, polarity, and count are insensitive to the direction and mode of a
+connective, and they treat the two constructors for a plain connective alike.
+We thus define these three measures over six shapes: an atomic category with or without features, the
 unit, a unary operator applied to its body, a slash with its result and
 argument, a product, and an additive connective. Since `shape` is total and has
 one clause for each constructor of `Category`, an operation defined by cases on
@@ -105,7 +105,8 @@ $$
 \tag{2}
 $$
 
-The operation `curried` is the inverse of this decomposition: it folds a spine
+The operation `curried` inverts this decomposition up to the choice of
+constructor for a plain slash: it folds a spine
 back onto a target, so that
 $\mathrm{curried}(\mathrm{target}(X), \mathrm{arguments}(X))$ is $X$ with each
 plain slash on its spine written in its own constructor.
@@ -204,8 +205,8 @@ An intransitive or transitive verb thus has order one, while the relative
 pronoun above has order two, as does the category $S / (S \backslash NP)$ that
 [type raising](https://en.wikipedia.org/wiki/Combinatory_categorial_grammar#Type-raising_combinators)
 assigns to a subject. Categories of order two or more tend to be
-those involved in extraction and in quantifier scope, since it is these
-constructions that require a functor to bind an argument position inside its
+those involved in extraction and in quantifier scope, since these
+constructions require a functor to bind an argument position inside its
 own argument.
 
 ```qvr
@@ -250,9 +251,9 @@ export define order(c : C.Category) : Int !{} =
 
 ## Polarity
 
-In $(N \backslash N) / (S / NP)$, the relative pronoun does not seek a noun
-phrase. It seeks a clause that seeks one, and so it must supply the noun phrase
-that the clause is missing. The polarity of an occurrence records this
+In $(N \backslash N) / (S / NP)$, the relative pronoun seeks not a noun
+phrase but a clause that seeks one, and so it must supply the noun phrase that
+the clause is missing. The polarity of an occurrence records this
 difference. An occurrence of an atomic category is
 *positive* if it lies in the argument of an even number of slashes and
 *negative* otherwise, a distinction that corresponds to the one between
@@ -322,8 +323,8 @@ export define occurrences(c : C.Category) : D.List[Polarity * String] !{} =
 
 ## Counting atoms
 
-Can *the sleeps* be a sentence? No rule needs to be tried to see that it
-cannot: the determiner $NP / N$ consumes a noun that nothing supplies. We make
+We can see that *the sleeps* is not a sentence without trying any rule, since
+the determiner $NP / N$ consumes a noun that nothing supplies. We make
 this reasoning general with the count of [van Benthem (1991)](https://doi.org/10.1016/S0049-237X%2809%29X7024-2).
 For an atomic category $p$, the count $\mathrm{count}_p(X)$ is the number of positive
 occurrences of $p$ in $X$ minus the number of negative ones, or equivalently
@@ -345,8 +346,8 @@ $$
 \sum_{i = 1}^{n} \mathrm{count}_p(X_i) = \mathrm{count}_p(Y) \quad \text{for every atomic category } p. \tag{6}
 $$
 
-Every sequent derivable in the Lambek calculus is balanced. The reason is that
-each inference preserves (6). For application, for instance,
+Every sequent derivable in the Lambek calculus is balanced, since each
+inference preserves (6). For application, for instance,
 $\mathrm{count}_p(X / Y) + \mathrm{count}_p(Y) = \mathrm{count}_p(X)$ by the clause for the slash. The same holds of
 every rule in the signatures of the [root module](../categorial.qvr.md):
 composition cancels the counts of the shared category $Y$, forming a product
@@ -438,16 +439,16 @@ export define balanced(antecedents : D.List[C.Category], succedent : C.Category)
 
 ## The limits of the invariant
 
-There are two respects in which balance falls short of derivability. First, it
-is necessary but not sufficient. The count is insensitive to the order of the
-antecedents and to the direction of each slash, and so *sleeps Kim* is balanced
-for the same reason that *Kim sleeps* is, though only the latter is derivable.
-The invariant would hold equally of a calculus in which the antecedents could
-be permuted freely. An unbalanced sequence of categories can be rejected outright, but a balanced
-one must still be parsed.
+There are two respects in which balance falls short of derivability. First, for
+the categories that (5) covers, it is necessary but not sufficient, since the
+count is insensitive to the order of the antecedents and to the direction of
+each slash: *sleeps Kim* is balanced for the same reason that *Kim sleeps* is,
+though only the latter is derivable. The invariant would hold equally of a
+calculus in which the antecedents could be permuted freely, and so a balanced
+sequence of categories must still be parsed.
 
-Second, (5) has no clause for the additive connectives, and no clause would
-do. From the antecedent $X \wedge Y$ we can derive the succedent $X$ and,
+Second, (5) has no clause for the additive connectives, and none could be
+added. From the antecedent $X \wedge Y$ we can derive the succedent $X$ and,
 equally, the succedent $Y$ ([Kanazawa, 1992](https://doi.org/10.1007/BF00171695)), and so a count
 that every derivation preserved would have to assign $X \wedge Y$, $X$, and
 $Y$ the same value. A potential worry is thus that

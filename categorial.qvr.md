@@ -111,8 +111,8 @@ with, (ii) on which side it takes that expression, and (iii) what category the
 resulting expression has. We can recover all three pieces of information, along
 with the mode, by applying `unslash` to the category of the verb phrase.
 
-The two operations are inverse to one another up to the choice of constructor
-for a plain slash. For a direction $d$, mode $m$, and categories $X$ and $Y$,
+The operation `slash` builds a category from these four components, and it is
+inverse to `unslash` up to the choice of constructor for a plain slash. For a direction $d$, mode $m$, and categories $X$ and $Y$,
 
 $$
 \mathrm{unslash}(\mathrm{slash}(d, m, X, Y)) = (d, m, X, Y),
@@ -162,7 +162,7 @@ export define unslash(category : Category) : D.Option[Direction * Mode * Categor
 ## Products
 
 The order of the factors in a product matters even though neither factor takes
-the other as its argument. This order is what relates the product to the two
+the other as its argument, since this order relates the product to the two
 slashes. In the calculus of [Lambek (1958)](https://doi.org/10.1080/00029890.1958.11989160), derivability $\le$
 satisfies the residuation laws in (2), which make the categories a
 [residuated](https://ncatlab.org/nlab/show/residuated+lattice) ordered
@@ -292,9 +292,9 @@ convention, wherein the more specific category is the lower one, the same
 operation is a meet.
 
 Categories contain no variables, and so (3) constrains each pair of
-corresponding atoms separately. Suppose further that we specify that the argument of
-`NP / NP` is singular. Does it follow that the result is singular? The two
-occurrences of `NP` are independent here. To require that they agree in number,
+corresponding atoms separately. Specifying that the argument of
+`NP / NP` is singular thus leaves the number of the result open, since the two
+occurrences of `NP` are independent. To require that they agree in number,
 we can use [a feature structure in which they share a
 value](categorial/unification.qvr.md).
 
@@ -343,9 +343,8 @@ differ in both direction and mode, we report the direction.
 
 At a binary connective, we check the operator before its operands and visit the
 first operand before the second. The path we report is thus the first position,
-in a preorder traversal of the two categories, at which (3) is undefined. This
-order determines which mismatch we report when a pair of categories differs in
-several places.
+in a preorder traversal of the two categories, at which (3) is undefined,
+including when the two categories differ in several places.
 
 A potential worry about this diagnostic is that a single position may
 misrepresent a failure with several causes. This worry is warranted for
@@ -354,8 +353,8 @@ a failure can arise from the interaction of bindings made at distinct
 positions. But since the clauses in (3) share no information across positions,
 $X \sqcup Y$ is defined just in case every pair of corresponding components is
 compatible, and so each incompatible position is by itself sufficient for the
-failure. What the first mismatch cannot tell us is how many others there are:
-repairing it may reveal a second. See the [failed argument
+failure. The first mismatch does not tell us how many others there are,
+though, since repairing it may reveal a second. See the [failed argument
 examples](categorial/examples/diagnostics.qvr.md).
 
 ```qvr
@@ -599,7 +598,7 @@ The number $n$ is the *degree* of the composition, and (6) at $n = 0$ is (5).
 We include degrees one through three here. Because every slash in (6) has the
 direction of the principal functor, both rules preserve the order of the
 expressions involved, and each follows from (2) given that the product is
-associative. This latter property is what distinguishes harmonic composition
+associative. The preservation of order distinguishes harmonic composition
 from the crossed composition rules that
 [`ccg`](https://github.com/quivers-dev/ccg) adds.
 
@@ -619,8 +618,8 @@ A functor that takes $A \bullet B$ on its right encounters $A$ first. If it
 takes the same product on its left, $B$ is adjacent to the functor, and the
 result of combining with $B$ must still take $A$ to its left. This difference
 accounts for the order of the arguments in the two
-[currying](https://en.wikipedia.org/wiki/Currying) rules in (7), which follow
-the rule that forms a product from adjacent constituents.
+[currying](https://en.wikipedia.org/wiki/Currying) rules, which appear in (7)
+after the rule that forms a product from adjacent constituents.
 
 $$
 \frac{[i, k] : A \qquad [k, j] : B}{[i, j] : A \bullet B}
@@ -661,9 +660,9 @@ admit composition. A deduction extending `Modalities` inherits the constructors
 for marking categories: `ModeFwd` and `ModeBwd` for slashes that bear a mode,
 and `Dia` and `Box` for the unary operators. In the systems that
 [Moortgat (1997)](https://doi.org/10.1016/B978-044481714-3/50005-9) surveys, the unary operators are themselves a
-residuated pair, with $\Diamond_m A \le B$ just in case $A \le \Box_m B$. This
-signature states no rules, though. The rules of the deduction determine which
-combinations each marking licenses.
+residuated pair, with $\Diamond_m A \le B$ just in case $A \le \Box_m B$. But this
+signature states no rules, and so the rules of the extending deduction
+determine which combinations each marking licenses.
 
 ```qvr
 export deduction signature Modalities

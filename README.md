@@ -7,8 +7,7 @@ combines with and what results: a verb phrase of category $S \backslash NP$
 takes a noun phrase on its left to yield a sentence. Frameworks in this
 tradition largely agree on what a category is and differ in which rules relate
 categories ([Bar-Hillel, 1953](https://doi.org/10.2307/410452); [Lambek, 1958](https://doi.org/10.1080/00029890.1958.11989160);
-[Steedman, 2000](https://doi.org/10.7551/mitpress/6591.001.0001); [Moortgat, 1997](https://doi.org/10.1016/B978-044481714-3/50005-9)). This
-package thus separates the two. A grammar can use the same category
+[Steedman, 2000](https://doi.org/10.7551/mitpress/6591.001.0001); [Moortgat, 1997](https://doi.org/10.1016/B978-044481714-3/50005-9)). This package thus separates categories from rules: a grammar can use the same category
 constructors with different rules for application and composition, and it can
 choose a semiring independently of its lexicon.
 
@@ -24,8 +23,9 @@ The package has four public modules and an example for each.
 | [`categorial.unification`](categorial/unification.qvr.md) | Application over feature structures, in which a functor can share values between its argument and result | [agreement](categorial/examples/conformance.qvr.md) |
 
 The rules that the root module states follow from the residuation laws of
-[Lambek (1958)](https://doi.org/10.1080/00029890.1958.11989160), under which the two slashes are the residuals of
-the product:
+[Lambek (1958)](https://doi.org/10.1080/00029890.1958.11989160), together with the associativity of the product in
+the case of composition and currying. Under these laws, the two slashes are the
+residuals of the product:
 
 $$
 A \bullet B \le C \iff A \le C / B \iff B \le C \backslash A.

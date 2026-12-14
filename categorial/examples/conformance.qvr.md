@@ -1,7 +1,6 @@
 # A modifier that agrees with its argument
 
-The phrase formed by modifying a noun may differ from that noun in any number of
-respects while agreeing with it in number. In *small dogs*, for instance, the
+The phrase formed by modifying a noun may differ from that noun in many respects while agreeing with it in number. In *small dogs*, for instance, the
 phrase is plural because the noun is. We test whether [application over feature
 structures](../unification.qvr.md) derives this agreement, following the
 representation of functors in [Uszkoreit (1986)](https://doi.org/10.3115/991365.991422).
@@ -9,8 +8,8 @@ representation of functors in [Uszkoreit (1986)](https://doi.org/10.3115/991365.
 ## A functor with a shared value
 
 We assign the noun and the phrase distinct nodes (1 and 2, respectively), both
-of whose `agr` arcs lead to node 3. The modifier is thus the structure in (1),
-where the tag marks the value that the argument and the result share.
+of whose `agr` arcs lead to node 3. The modifier is the structure in (1), where the tag
+$\boxed{1}$ marks the value that the argument and the result share, i.e. node 3.
 
 $$
 \begin{bmatrix}
@@ -50,9 +49,8 @@ define modifier(layout : U.Layout, dir : String, expected : S.Sort) : G.Graph !{
 ## Recovering number
 
 In the first two applications below, only the noun specifies a value for number.
-Checking that application succeeds would thus tell us little about whether the
-modifier enforces agreement. We need to check which value we recover from the
-result.
+Since checking that application succeeds would tell us little about whether the
+modifier enforces agreement, we check which value we recover from the result.
 
 ```qvr
 define noun(number : String) : G.Graph !{} =
@@ -77,8 +75,9 @@ define agrees(result : D.Option[G.Graph], expected : String) : Bool !{} =
 We first place a modifier to the left of a singular noun and then place one to
 the right of a plural noun. We expect application to fail if (i) the modifier
 seeks its argument on the opposite side, (ii) it requires a singular argument
-but combines with a plural noun, or (iii) we look for the argument at the root
-of a modifier whose argument occurs under `function`.
+but combines with a plural noun, or (iii) we look for the
+attributes of the functor at the root of a modifier that places them under
+`function`.
 
 ```qvr
 test "argument information reaches a distinct result through a shared feature" =
@@ -89,9 +88,9 @@ test "argument information reaches a distinct result through a shared feature" =
     expect U.apply(S.Flat, U.Direct, C.Right, modifier(U.Nested, "right", S.AnySort), noun("sg")) == D.None
 ```
 
-The three failures correspond to the three steps of application: the check on
-`dir`, the unification at `arg`, and the requirement that the path to `arg` be
-defined in the layout we assume. For mismatches between categories that carry
+The first failure arises at the check on `dir` and the second at the
+unification at `arg`, while the third arises because the paths that the
+`Direct` layout assumes are undefined at the root of a `Nested` functor. For mismatches between categories that carry
 no shared structure, see the [diagnostic examples](diagnostics.qvr.md).
 
 ## References

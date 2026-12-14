@@ -1,15 +1,13 @@
 # Two conventions for the backward slash
 
 In *Kim likes Sandy*, *likes* takes *Sandy* to its right to form a verb phrase,
-which in turn takes *Kim* to its left to form a sentence. The literature writes
-the category of this verb phrase in two ways. In the convention that
+which in turn takes *Kim* to its left to form a sentence. The category of this verb is written in two ways in the literature, which
+differ in the category of the verb phrase. In the convention that
 [Eisner (1996, §2)](https://doi.org/10.3115/981863.981874) adopts for
 [combinatory categorial grammar](https://en.wikipedia.org/wiki/Combinatory_categorial_grammar)
 (CCG), we write $(S \backslash NP) / NP$ for the verb, with the result of each
 slash on its left. In the convention of [Lambek (1958)](https://doi.org/10.1080/00029890.1958.11989160), we write
 $(NP \backslash S) / NP$, with the argument of the backward slash on its left.
-The two conventions differ in where we write the result of combining the verb
-phrase with its subject.
 
 We can localize this difference to the interpretation of the backward slash.
 This module declares an [object
@@ -49,8 +47,8 @@ export syntax Formula
 
 ## Atoms and connectives
 
-The notation reads atomic categories and modes from strings. A lexicon can
-thus introduce an atom or mode without changing the notation. Table 1 gives
+The notation reads atomic categories and modes from strings, and so a lexicon
+can introduce an atom or mode without changing the notation. Table 1 gives
 the connectives that the two conventions share, from the tightest binding to
 the loosest. Every binary connective associates to the left, and a slash in
 either direction has the precedence of the forward slash.
@@ -63,7 +61,7 @@ either direction has the precedence of the forward slash.
 | `X ∧ Y` | $X \wedge Y$ | |
 | `X ∨ Y` | $X \vee Y$ | loosest |
 
-A product thus binds more tightly than a slash, and a slash more tightly than
+In particular, a product binds more tightly than a slash, and a slash more tightly than
 either additive connective, so that `"S" / "NP" ⊗ "NP"` is
 $S / (NP \bullet NP)$. The unit is written `𝟙`. A mode restricts the occurrence
 of the connective on which we write it.
@@ -96,7 +94,7 @@ as the category of an expression that takes a `Y` to its right to yield an `X`.
 To require the `Y` on the left, write `X \ Y` with `CCG` and `Y \ X` with
 `Lambek`. Enclose the name of a mode in braces immediately after the slash.
 
-The two notations thus assign the same written form to different formulas.
+The two notations assign the same written form to different formulas.
 Writing $r_{\mathrm{C}}$ and $r_{\mathrm{L}}$ for the readings under `CCG` and
 `Lambek`, respectively,
 

@@ -111,7 +111,7 @@ then belong to distinct graphs, and learning that the noun is plural would tell
 us nothing about the number of the phrase. We thus project the subgraph rooted
 at `val` only after unification, as the order of operations in (2) requires.
 
-What carries the information from the argument to the result is reentrancy.
+Reentrancy carries the information from the argument to the result.
 When the paths `arg.agr` and `val.agr` lead to the same node of $F$, a
 constraint that $A$ imposes on the first holds of the second, and the
 projection retains that node because it is reachable from `val`. The [agreement
@@ -143,9 +143,9 @@ define combine(h : S.Hierarchy, layout : Layout, side : C.Direction, functor : G
                     return D.None
 ```
 
-Application over feature structures and the [application
+Application over feature structures generalizes the [application
 rules](../categorial.qvr.md#selecting-the-directions-of-application) over
-categories state the same inference at two levels of detail: the rules in the
+categories: the rules in the
 root module require the argument to have exactly the category the functor
 seeks, while (2) requires only that the two descriptions be consistent and
 passes the result of reconciling them on to the value.

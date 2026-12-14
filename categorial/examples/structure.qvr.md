@@ -1,4 +1,4 @@
-# What a category says before any rule applies
+# Structural measures of lexical categories
 
 A lexical category already limits what a word can do in a sentence. The
 category of *likes* fixes how many arguments the verb takes and on which sides,
@@ -24,10 +24,9 @@ spine and putting it back together should return the category we started with,
 for the categories in (1), for a slash that bears a mode, and for a product,
 whose spine is empty.
 
-The second test establishes what the first cannot: a plain slash written with
-the constructor for a marked slash is not rebuilt as written. It is rebuilt in
-the [canonical form](../../categorial.qvr.md#testing-compatibility) of the
-category.
+The second test checks that a plain slash written with the constructor for a
+marked slash is rebuilt not as written but in the [canonical
+form](../../categorial.qvr.md#testing-compatibility) of the category.
 
 ```qvr
 import std.data as D
@@ -143,10 +142,11 @@ test "the gap of a relative clause is a positive occurrence" =
 ## Balance
 
 Each rule of the [root module](../../categorial.qvr.md) should preserve the
-count of every atomic category. The first test checks this for application to a
-transitive verb, for forward and backward composition, for type raising, for
-the formation and currying of a product, for the unit, and for a pair of unary
-operators that cancel.
+count of every atomic category, as should the other inferences of the Lambek
+calculus and its extension with unary operators. The first test checks the
+former for application to a transitive verb, for forward and backward
+composition, and for the formation and currying of a product, and the latter
+for type raising, for the unit, and for a pair of unary operators that cancel.
 
 The second test establishes what `balanced` rejects. In *the sleeps*, the
 determiner leaves a deficit of one noun, which `counts` reports directly. A
@@ -245,7 +245,7 @@ test "balance is necessary for a derivation but not sufficient" [numbers=float64
     expect derivations(sentence=["the", "sleeps"]) == 0 within 1e-9
 ```
 
-An imbalance thus guarantees the absence of a derivation, while balance
-guarantees nothing. A parser can use the count to reject a sequence of lexical
-categories before building a chart, but only a deduction decides the sequences
-that pass.
+For categories without additive connectives, an imbalance thus rules out a
+derivation, while balance leaves the question open. A parser can use the count
+to reject a sequence of lexical categories before building a chart, with the
+deduction deciding the sequences that pass.
