@@ -38,7 +38,7 @@ in (1), where $p \in \mathcal{A}$ and $\phi$ is a
 that is, a finite assignment of values to attributes.
 
 $$
-X, Y \;::=\; p \;\mid\; p[\phi] \;\mid\; X /_m Y \;\mid\; X \backslash_m Y \;\mid\; X \bullet_m Y \;\mid\; I \;\mid\; \Diamond_m X \;\mid\; \Box_m X \;\mid\; X \wedge Y \;\mid\; X \vee Y \tag{1}
+X, Y \quad ::= \quad p \mid p[\phi] \mid X /_m Y \mid X \backslash_m Y \mid X \bullet_m Y \mid I \mid \Diamond_m X \mid \Box_m X \mid X \wedge Y \mid X \vee Y \tag{1}
 $$
 
 For both $X / Y$ and $X \backslash Y$, we write the result $X$ before the
@@ -488,15 +488,15 @@ A deduction derives chart items of the form `span(I, J, X)`, which we write
 $[i, j] : X$: the expression between positions $i$ and $j$ has category $X$.
 The chart might contain several noun phrases occupying different intervals. If
 we want to compare their categories, we can quote each item as the value of
-`Category` corresponding to `X`. This quotation $\llbracket \cdot \rrbracket$
-is defined by (4). It depends on how we interpret the atoms and connectives in
-`X` but is independent of where the noun phrase occurs.
+`Category` corresponding to `X`. This quotation, which we write $q$, is
+defined by (4). It depends on how we interpret the atoms and connectives in `X`
+but is independent of where the noun phrase occurs.
 
 $$
-\llbracket [i, j] : X \rrbracket = \llbracket X \rrbracket, \qquad
-\llbracket \mathrm{Fwd}(X, Y) \rrbracket = \llbracket X \rrbracket / \llbracket Y \rrbracket, \qquad
-\llbracket \mathrm{Bwd}(X, Y) \rrbracket = \llbracket X \rrbracket \backslash \llbracket Y \rrbracket, \qquad
-\llbracket \mathrm{S} \rrbracket = \mathrm{S} \tag{4}
+q([i, j] : X) = q(X), \qquad
+q(\mathrm{Fwd}(X, Y)) = q(X) / q(Y), \qquad
+q(\mathrm{Bwd}(X, Y)) = q(X) \backslash q(Y), \qquad
+q(\mathrm{S}) = \mathrm{S} \tag{4}
 $$
 
 Each clause is a [morphism

@@ -325,14 +325,14 @@ export define occurrences(c : C.Category) : D.List[Polarity * String] !{} =
 Can *the sleeps* be a sentence? No rule needs to be tried to see that it
 cannot: the determiner $NP / N$ consumes a noun that nothing supplies. We make
 this reasoning general with the count of [van Benthem (1991)](https://doi.org/10.1016/S0049-237X%2809%29X7024-2).
-For an atomic category $p$, the count $\#_p(X)$ is the number of positive
+For an atomic category $p$, the count $\mathrm{count}_p(X)$ is the number of positive
 occurrences of $p$ in $X$ minus the number of negative ones, or equivalently
 
 $$
 \begin{aligned}
-\#_p(q) = \#_p(q[\phi]) &= [p = q] & \#_p(I) &= 0 \\
-\#_p(X \mid Y) &= \#_p(X) - \#_p(Y) & \#_p(X \bullet Y) &= \#_p(X) + \#_p(Y) \\
-\#_p(\Diamond X) = \#_p(\Box X) &= \#_p(X),
+\mathrm{count}_p(q) = \mathrm{count}_p(q[\phi]) &= [p = q] & \mathrm{count}_p(I) &= 0 \\
+\mathrm{count}_p(X \mid Y) &= \mathrm{count}_p(X) - \mathrm{count}_p(Y) & \mathrm{count}_p(X \bullet Y) &= \mathrm{count}_p(X) + \mathrm{count}_p(Y) \\
+\mathrm{count}_p(\Diamond X) = \mathrm{count}_p(\Box X) &= \mathrm{count}_p(X),
 \end{aligned}
 \tag{5}
 $$
@@ -342,16 +342,16 @@ otherwise. A sequent with antecedents $X_1, \ldots, X_n$ and succedent $Y$ is
 *balanced* if
 
 $$
-\sum_{i = 1}^{n} \#_p(X_i) = \#_p(Y) \quad \text{for every atomic category } p. \tag{6}
+\sum_{i = 1}^{n} \mathrm{count}_p(X_i) = \mathrm{count}_p(Y) \quad \text{for every atomic category } p. \tag{6}
 $$
 
 Every sequent derivable in the Lambek calculus is balanced. The reason is that
 each inference preserves (6). For application, for instance,
-$\#_p(X / Y) + \#_p(Y) = \#_p(X)$ by the clause for the slash. The same holds of
+$\mathrm{count}_p(X / Y) + \mathrm{count}_p(Y) = \mathrm{count}_p(X)$ by the clause for the slash. The same holds of
 every rule in the signatures of the [root module](../categorial.qvr.md):
 composition cancels the counts of the shared category $Y$, forming a product
 adds the counts of its factors, and currying replaces
-$\#_p(X) - (\#_p(A) + \#_p(B))$ with an equal difference. A sentence can thus be
+$\mathrm{count}_p(X) - (\mathrm{count}_p(A) + \mathrm{count}_p(B))$ with an equal difference. A sentence can thus be
 derived by those rules only if the categories of its words balance against the
 category of the sentence.
 

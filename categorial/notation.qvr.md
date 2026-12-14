@@ -97,14 +97,13 @@ To require the `Y` on the left, write `X \ Y` with `CCG` and `Y \ X` with
 `Lambek`. Enclose the name of a mode in braces immediately after the slash.
 
 The two notations thus assign the same written form to different formulas.
-Writing $\llbracket \cdot \rrbracket_{\mathrm{C}}$ and
-$\llbracket \cdot \rrbracket_{\mathrm{L}}$ for the readings under `CCG` and
+Writing $r_{\mathrm{C}}$ and $r_{\mathrm{L}}$ for the readings under `CCG` and
 `Lambek`, respectively,
 
 $$
-\llbracket \alpha \backslash \beta \rrbracket_{\mathrm{C}} = \mathrm{Under}(\llbracket \alpha \rrbracket_{\mathrm{C}}, \llbracket \beta \rrbracket_{\mathrm{C}})
+r_{\mathrm{C}}(\alpha \backslash \beta) = \mathrm{Under}(r_{\mathrm{C}}(\alpha), r_{\mathrm{C}}(\beta))
 \qquad
-\llbracket \alpha \backslash \beta \rrbracket_{\mathrm{L}} = \mathrm{Under}(\llbracket \beta \rrbracket_{\mathrm{L}}, \llbracket \alpha \rrbracket_{\mathrm{L}}), \tag{1}
+r_{\mathrm{L}}(\alpha \backslash \beta) = \mathrm{Under}(r_{\mathrm{L}}(\beta), r_{\mathrm{L}}(\alpha)), \tag{1}
 $$
 
 and the two readings agree on every other connective. A formula written

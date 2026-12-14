@@ -14,7 +14,7 @@ Suppose two functors take the same argument and return noun phrases with
 different number requirements, as in (1).
 
 $$
-\Box\,(NP[\mathrm{number} : \mathit{sg}] / N) \qquad \Box\,(NP[\mathrm{number} : \mathit{pl}] / N) \tag{1}
+\Box (NP[\mathrm{number} : \mathit{sg}] / N) \qquad \Box (NP[\mathrm{number} : \mathit{pl}] / N) \tag{1}
 $$
 
 The two categories have the same connectives throughout, and so the failure
@@ -49,7 +49,7 @@ Direction and mode failures are visible at the connective itself, and so they
 are reported with the empty path. Two distinct atomic categories can also fail
 to unify inside a pair of otherwise compatible functors. We compare $S / N$
 with four categories: (i) $S \backslash N$, which differs in direction; (ii)
-$S /_{m} N$, which differs in mode; and (iii) $S / NP$, which differs in the
+$S /_m N$, which differs in mode; and (iii) $S / NP$, which differs in the
 name of its argument, under `SecondChild`. Finally, (iv) $S \wedge N$ and
 $S \vee N$ share their operands but not their connective.
 
