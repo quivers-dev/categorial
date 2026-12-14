@@ -1,4 +1,33 @@
-# DRAFT
+# What a category says before any rule applies
+
+A lexical category already limits what a word can do in a sentence. The
+category of *likes* fixes how many arguments the verb takes and on which sides,
+and the category of the relative pronoun in *the dog who Kim likes* requires
+its clause to be missing a noun phrase. We use the [structural
+measures](../structure.qvr.md) to read such facts off four categories, given in
+(1), and then ask how much they tell us about which sequences of words a
+grammar can derive.
+
+$$
+\begin{aligned}
+\textit{sleeps} &: S \backslash NP & \textit{likes} &: (S \backslash NP) / NP \\
+\textit{who} &: (N \backslash N) / (S / NP) & \textit{Kim} \text{ (raised)} &: S / (S \backslash NP)
+\end{aligned}
+\tag{1}
+$$
+
+## Spines
+
+The spine of *likes* lists its object before its subject, since the verb
+combines with the object first. Taking a category apart into its target and
+spine and putting it back together should return the category we started with,
+for the categories in (1), for a slash that bears a mode, and for a product,
+whose spine is empty.
+
+The second test establishes what the first cannot: a plain slash written with
+the constructor for a marked slash is not rebuilt as written. It is rebuilt in
+the [canonical form](../../categorial.qvr.md#testing-compatibility) of the
+category.
 
 ```qvr
 import std.data as D
@@ -48,6 +77,14 @@ test "a plain slash written with a mode is rebuilt in canonical form" =
     expect C.canonical(marked) == D.Some(respine(marked))
 ```
 
+## Order
+
+The verbs in (1) have order one, and both the raised subject and the relative
+pronoun have order two. To check the definition against an independent
+statement of it, we compute the order a second time from the spine, as the
+maximum of the order of the target and one more than the order of each
+argument, and require the two to agree.
+
 ```qvr
 define deepest(spine : D.List[C.Direction * C.Mode * C.Category], least : Int) : Int !{} =
     case spine
@@ -87,6 +124,12 @@ test "a modality or a product adds no depth of its own" =
     expect T.order(C.One) == 0
 ```
 
+## Polarity and counts
+
+In the category of *who*, the noun phrase occurs positively: the pronoun
+supplies the noun phrase that its clause lacks. In the category of *likes*,
+both noun phrases occur negatively, and so the count of `NP` is $-2$.
+
 ```qvr
 test "the gap of a relative clause is a positive occurrence" =
     expect T.occurrences(relativizer()) == D.Cons((T.Positive, "N"), D.Cons((T.Negative, "N"), D.Cons((T.Negative, "S"), D.Cons((T.Positive, "NP"), D.Nil))))
@@ -96,6 +139,24 @@ test "the gap of a relative clause is a positive occurrence" =
     expect T.count("N", relativizer()) == 0
     expect T.opposite(T.opposite(T.Negative)) == T.Negative
 ```
+
+## Balance
+
+Each rule of the [root module](../../categorial.qvr.md) should preserve the
+count of every atomic category. The first test checks this for application to a
+transitive verb, for forward and backward composition, for type raising, for
+the formation and currying of a product, for the unit, and for a pair of unary
+operators that cancel.
+
+The second test establishes what `balanced` rejects. In *the sleeps*, the
+determiner leaves a deficit of one noun, which `counts` reports directly. A
+sequence of two noun phrases has a surplus, a composition whose functors do not
+share a category is unbalanced in two atomic categories at once, and lowering a
+raised subject to a verb phrase reverses the sign of a count.
+
+The last two tests check that features and modes do not affect a count and that
+a category containing an additive connective is identified as lying outside
+the scope of the invariant.
 
 ```qvr
 define pair(a : C.Category, b : C.Category) : D.List[C.Category] !{} =
@@ -142,6 +203,15 @@ test "an additive connective falls outside the invariant" =
     expect not T.multiplicative(C.Boxed(C.Plain, C.Over(s(), C.Join(np(), n()))))
 ```
 
+## Balance and derivations
+
+Finally, we compare the verdict of `balanced` with the number of derivations
+that a deduction with both rules of application finds, using the lexicon of the
+[application example](application.qvr.md). For *Kim sleeps*, the sequence is
+balanced and has one derivation. For *the sleeps*, it is unbalanced and has
+none. For *sleeps Kim*, it is balanced and has none: the count does not see
+that the verb seeks its subject on the left.
+
 ```qvr
 object Word : FinSet 4
 object Score : Real 1
@@ -174,3 +244,8 @@ test "balance is necessary for a derivation but not sufficient" [numbers=float64
     expect not T.balanced(pair(C.Over(np(), n()), verb_phrase()), s())
     expect derivations(sentence=["the", "sleeps"]) == 0 within 1e-9
 ```
+
+An imbalance thus guarantees the absence of a derivation, while balance
+guarantees nothing. A parser can use the count to reject a sequence of lexical
+categories before building a chart, but only a deduction decides the sequences
+that pass.
