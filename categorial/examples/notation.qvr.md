@@ -1,11 +1,18 @@
 # Result first on a leftward slash
 
 Once a transitive verb combines with its object, the resulting verb phrase still
-requires a subject. Writing the result first, we thus obtain `(S \ NP) / NP` for
-the verb and `S \ NP` for the verb phrase. The tests also establish how to group
-a slash with a product or a conjunction and which slash bears a given mode.
-The [notation module](../notation.qvr.md) also defines the
-[argument-first convention](lambek.qvr.md).
+requires a subject. Writing the result first, we thus obtain
+$(S \backslash NP) / NP$ for the verb and $S \backslash NP$ for the verb
+phrase.
+
+The test below reads five formulas with the `CCG` notation of
+[`categorial.notation`](../notation.qvr.md#writing-a-slash). The first two
+establish how a slash groups with a product and with a conjunction: a product
+binds more tightly than a slash, and a slash more tightly than a conjunction.
+The remaining three establish which slash bears a given mode and which operand
+of the backward slash is the result. The notation module also defines the
+[argument-first convention](lambek.qvr.md), under which the same verb is
+written differently and denotes the same category.
 
 ```qvr
 import categorial.notation as N
