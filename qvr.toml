@@ -1,6 +1,6 @@
 [package]
 name = "categorial"
-version = "0.2.0"
+version = "0.3.0"
 quivers = ">=0.87"
 modules = ["categorial", "categorial.unification", "categorial.notation", "categorial.structure"]
 
